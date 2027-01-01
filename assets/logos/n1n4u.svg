@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect x="4" y="4" width="92" height="92" rx="22" fill="#0d1117" stroke="#30363d" stroke-width="3"/>
+  <!-- Minimal geometric N + 1 monogram matching dcp / AIDE / Hex style -->
+  <path
+    d="M25 72 V28 L57 72 V28"
+    stroke="#f4f4f5"
+    stroke-width="9.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M74 28 V72"
+    stroke="#39d353"
+    stroke-width="9.5"
+    stroke-linecap="round"
+  />
+</svg>
