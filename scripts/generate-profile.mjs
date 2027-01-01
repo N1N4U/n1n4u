@@ -742,7 +742,7 @@ function renderTechStack(t, iconsData) {
   const x2 = x1 + colW + colGap;
   const x3 = x2 + colW + colGap;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img" aria-label="Tech stack logos and core skills for ${USERNAME}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310" role="img" aria-label="Tech stack logos for ${USERNAME}">
   <style>
     @keyframes logoBob {
       0%, 100% { transform: translateY(0px); }
@@ -751,7 +751,7 @@ function renderTechStack(t, iconsData) {
     .logo-item { animation: logoBob 3.0s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) { .logo-item { animation: none; } }
   </style>
-  <rect x="0.5" y="0.5" width="879" height="339" rx="10" fill="none" stroke="${t.border}"/>
+  <rect x="0.5" y="0.5" width="879" height="309" rx="10" fill="none" stroke="${t.border}"/>
   <text x="28" y="28" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${t.green}">&gt; TECH STACK</text>
 
   <!-- Row 1: Backend | Database | Frontend -->
@@ -776,9 +776,6 @@ function renderTechStack(t, iconsData) {
   <rect x="28" y="222" width="824" height="72" rx="8" fill="none" stroke="${t.border}"/>
   <text x="440" y="241" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="${t.purple}">DEVOPS &amp; INFRA</text>
   ${renderLogoRow(STACK_LAYOUT.devops, 440, 253, 29, 36, iconsData, t, 0.5)}
-
-  <!-- Row 4: Core Skills -->
-  ${renderSkillPills(STACK_LAYOUT.skills, 440, 304, t)}
 </svg>`;
 }
 

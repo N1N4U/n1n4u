@@ -5,9 +5,6 @@
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
   <img src="assets/hero-dark.svg" width="100%" alt="N1N4U GitHub profile card" />
 </picture>
-
-<br/><br/>
-
 <!-- Synced Animated Social Icons -->
 <a href="https://discord.gg/users/1093946948928680008"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-discord-light.svg" /><img src="assets/social-discord-dark.svg" width="46" alt="Discord" /></picture></a>&nbsp;
 <a href="https://instagram.com/n1n4u"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-instagram-light.svg" /><img src="assets/social-instagram-dark.svg" width="46" alt="Instagram" /></picture></a>&nbsp;
@@ -17,9 +14,7 @@
 <a href="https://x.com/n1n4u"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-x-light.svg" /><img src="assets/social-x-dark.svg" width="46" alt="X" /></picture></a>&nbsp;
 <a href="https://youtube.com/@Nandujith"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-youtube-light.svg" /><img src="assets/social-youtube-dark.svg" width="46" alt="YouTube" /></picture></a>&nbsp;
 <a href="mailto:me@n1n4u.in"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-gmail-light.svg" /><img src="assets/social-gmail-dark.svg" width="46" alt="Email" /></picture></a>
-
-<br/><br/>
-
+<br/>
 <!-- 5-Box Live KPI Summary (Public & Private separated) -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/kpi-light.svg" />

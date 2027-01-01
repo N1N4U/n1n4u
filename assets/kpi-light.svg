@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="88" viewBox="0 0 880 88" role="img" aria-label="GitHub profile KPI summary">
   <rect x="0.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#d0d7de"/>
-    <text x="84.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#1f2328">145</text>
+    <text x="84.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#1f2328">392</text>
     <text x="84.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7781">CONTRIBUTIONS (1Y)</text><rect x="178.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#d0d7de"/>
     <text x="262.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#1f2328">6</text>
     <text x="262.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7781">PUBLIC REPOS</text><rect x="356.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#d0d7de"/>
@@ -8,6 +8,6 @@
     <text x="440.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7781">PRIVATE REPOS</text><rect x="534.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#d0d7de"/>
     <text x="618.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#1f2328">6</text>
     <text x="618.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7781">TOTAL STARS</text><rect x="712.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#d0d7de"/>
-    <text x="796.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#1f2328">3d</text>
+    <text x="796.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#1f2328">7d</text>
     <text x="796.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7781">BEST STREAK</text>
 </svg>
