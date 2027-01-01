@@ -279,30 +279,22 @@ function pageHtml(readmeBody) {
 
   <!-- macOS-style floating dock (right side on desktop, bottom on mobile) -->
   <nav class="dock" aria-label="Quick actions">
-    <a class="dock-item c-home" href="#" aria-label="Top">
+    <a class="dock-item c-home" href="#" aria-label="Home">
       <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
       <span class="tip">Home</span>
     </a>
     <div class="dock-sep"></div>
-    <button class="dock-item c-cv accent" id="cvToggle" type="button" aria-label="View CV">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-      <span class="tip">View CV</span>
-    </button>
-    <a class="dock-item c-open" href="/cv" target="_blank" rel="noopener" aria-label="Open PDF">
-      <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-      <span class="tip">Open PDF</span>
-    </a>
-    <a class="dock-item c-dl" href="/cv?download=1" aria-label="Download CV">
-      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-      <span class="tip">Download CV</span>
-    </a>
-    <a class="dock-item c-mail" href="mailto:me@n1n4u.in" aria-label="Contact">
-      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      <span class="tip">Contact</span>
-    </a>
     <a class="dock-item c-gh" href="https://github.com/N1N4U" target="_blank" rel="noopener" aria-label="GitHub">
       <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
       <span class="tip">GitHub</span>
+    </a>
+    <a class="dock-item c-cv" href="/cv" target="_blank" rel="noopener" aria-label="CV">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+      <span class="tip">CV</span>
+    </a>
+    <a class="dock-item c-mail" href="mailto:me@n1n4u.in" aria-label="Mail">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span class="tip">Mail</span>
     </a>
     <div class="dock-sep"></div>
     <button class="dock-item c-theme" id="themeToggle" type="button" aria-label="Toggle theme">
@@ -365,11 +357,13 @@ function pageHtml(readmeBody) {
         cvBtn.classList.remove('active');
       }
 
-      cvBtn.addEventListener('click', function () {
-        if (cvSection.classList.contains('open')) closeCv();
-        else openCv();
-      });
-      cvClose.addEventListener('click', closeCv);
+      if (cvBtn) {
+        cvBtn.addEventListener('click', function () {
+          if (cvSection.classList.contains('open')) closeCv();
+          else openCv();
+        });
+      }
+      if (cvClose) cvClose.addEventListener('click', closeCv);
 
       document.querySelectorAll('a[href="/cv"], a[href*="majesh_kumar_cv.pdf"]').forEach(function (a) {
         if (a.closest('.dock') || a.closest('.cv-section')) return;
