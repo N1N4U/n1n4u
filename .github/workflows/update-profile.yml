@@ -1,14 +1,21 @@
 name: Update Profile SVGs
 
 on:
+  repository_dispatch:
+    types: [repo-pushed]
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'scripts/generate-profile.mjs'
+      - 'assets/logos/**'
       - '.github/workflows/update-profile.yml'
+
+concurrency:
+  group: update-profile-svgs
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -25,6 +32,7 @@ jobs:
 
       - name: Generate profile SVGs
         env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: N1N4U
         run: node scripts/generate-profile.mjs

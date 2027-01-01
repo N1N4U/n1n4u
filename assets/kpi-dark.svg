@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="90" viewBox="0 0 880 90" role="img" aria-label="GitHub profile KPI summary">
   <rect x="0.5" y="0.5" width="879" height="89" rx="10" fill="none" stroke="#30363d"/>
   
-    <text x="32" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">141</text>
-    <text x="32" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" letter-spacing="1.1" fill="#6e7681">CONTRIBUTIONS (1Y)</text><line x1="220" y1="22" x2="220" y2="70" stroke="#21262d"/>
-    <text x="252" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">6</text>
-    <text x="252" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" letter-spacing="1.1" fill="#6e7681">PUBLIC REPOS</text><line x1="440" y1="22" x2="440" y2="70" stroke="#21262d"/>
-    <text x="472" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">6</text>
-    <text x="472" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" letter-spacing="1.1" fill="#6e7681">TOTAL STARS</text><line x1="660" y1="22" x2="660" y2="70" stroke="#21262d"/>
-    <text x="692" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">3D</text>
-    <text x="692" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" letter-spacing="1.1" fill="#6e7681">BEST STREAK</text>
+    <text x="30" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="24" font-weight="700" fill="#e6edf3">141</text>
+    <text x="30" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.2" letter-spacing="1" fill="#6e7681">CONTRIBUTIONS (1Y)</text><line x1="220" y1="22" x2="220" y2="70" stroke="#21262d"/>
+    <text x="250" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="24" font-weight="700" fill="#e6edf3">6 / 16</text>
+    <text x="250" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.2" letter-spacing="1" fill="#6e7681">REPOS (PUB / PRIV)</text><line x1="440" y1="22" x2="440" y2="70" stroke="#21262d"/>
+    <text x="470" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="24" font-weight="700" fill="#e6edf3">6</text>
+    <text x="470" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.2" letter-spacing="1" fill="#6e7681">TOTAL STARS</text><line x1="660" y1="22" x2="660" y2="70" stroke="#21262d"/>
+    <text x="690" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="24" font-weight="700" fill="#e6edf3">3d</text>
+    <text x="690" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.2" letter-spacing="1" fill="#6e7681">BEST STREAK</text>
 </svg>

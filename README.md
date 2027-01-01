@@ -1,17 +1,12 @@
 <div align="center">
 
-<!-- Raw Terminal Neofetch Card (transparent + grey outline) -->
+<!-- Raw Terminal Neofetch Card (real avatar + 2 uptimes) -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
   <img src="assets/hero-dark.svg" width="100%" alt="N1N4U GitHub profile card" />
 </picture>
 
 <br/><br/>
-
-<!-- Clean Transparent Typing Greeting -->
-<a href="https://github.com/N1N4U"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=39D353&center=true&vCenter=true&width=440&lines=Hi%2C+I'm+Nandu" alt="Hi, I'm Nandu" /></a>
-
-<br/>
 
 <!-- Socials -->
 <a href="https://discord.gg/users/1093946948928680008"><img src="https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
@@ -33,15 +28,15 @@
 
 <br/>
 
-<!-- Hybrid Project Metro & Constellation Map -->
+<!-- Language (+ sub-branches) -> Avatar -> Repo Metro Map -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/metro-light.svg" />
-  <img src="assets/metro-dark.svg" width="100%" alt="Project metro and constellation map" />
+  <img src="assets/metro-dark.svg" width="100%" alt="Language to repository metro map" />
 </picture>
 
 <br/>
 
-<!-- Featured Projects (2x2 Identicon Cards) -->
+<!-- Featured Projects (custom logos in assets/logos/ with identicon fallback) -->
 <a href="https://github.com/N1N4U/dcp"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-1-light.svg" /><img src="assets/project-1-dark.svg" width="49%" alt="dcp" /></picture></a>
 <a href="https://github.com/N1N4U/AIDE"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-2-light.svg" /><img src="assets/project-2-dark.svg" width="49%" alt="AIDE" /></picture></a>
 <a href="https://github.com/N1N4U/t3pro"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-3-light.svg" /><img src="assets/project-3-dark.svg" width="49%" alt="t3pro" /></picture></a>
@@ -55,50 +50,13 @@
   <img src="assets/languages-dark.svg" width="100%" alt="Verified languages from repositories" />
 </picture>
 
-<br/><br/>
+<br/>
 
-<!-- Grouped Tech Stack (GitHub native <kbd> boxes with official Devicons) -->
-<p align="center">
-  <kbd>
-    <kbd>Back-end</kbd>
-    <br/><br/>
-    <picture><source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/rust/000000" /><img width="30px" src="https://cdn.simpleicons.org/rust/e6edf3" alt="Rust" /></picture>
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" alt="Go" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="Dart" />
-  </kbd>
-  <kbd>
-    <kbd>Front-end</kbd>
-    <br/><br/>
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" />
-  </kbd>
-  <kbd>
-    <kbd>Frameworks</kbd>
-    <br/><br/>
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg" alt="Svelte" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="Django" />
-    <picture><source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/express/000000" /><img width="30px" src="https://cdn.simpleicons.org/express/e6edf3" alt="Express" /></picture>
-  </kbd>
-  <kbd>
-    <kbd>Tools &amp; DB</kbd>
-    <br/><br/>
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg" alt="Nginx" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="MongoDB" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="Firebase" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" />
-    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg" alt="Canva" />
-  </kbd>
-</p>
+<!-- Centered Animated Tech Stack & Core Skills SVG -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
+  <img src="assets/stack-dark.svg" width="100%" alt="Tech stack and core skills" />
+</picture>
 
 <br/>
 
@@ -108,10 +66,15 @@
   <img src="assets/activity-dark.svg" width="100%" alt="GitHub activity heatmap and streaks" />
 </picture>
 
-<br/>
+<br/><br/>
 
-<!-- Real Anonymous Profile View Counter (live from komarev.com) -->
-<a href="https://github.com/N1N4U"><img src="https://komarev.com/ghpvc/?username=n1n4u&label=PROFILE%20VIEWS&style=flat-square&color=39d353&labelColor=0d1117" alt="Profile views" /></a>
+<!-- Live Anonymous Profile Views Badge -->
+<a href="https://github.com/N1N4U">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://komarev.com/ghpvc/?username=n1n4u&label=PROFILE%20VIEWS&style=for-the-badge&color=1a7f37&labelColor=f6f8fa" />
+    <img src="https://komarev.com/ghpvc/?username=n1n4u&label=PROFILE%20VIEWS&style=for-the-badge&color=39d353&labelColor=161b22" alt="Profile views" />
+  </picture>
+</a>
 
 <br/><br/>
 
