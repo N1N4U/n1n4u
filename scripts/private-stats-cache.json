@@ -1,0 +1,35 @@
+{
+  "privateRepoCount": 16,
+  "privateLangBytes": {
+    "JavaScript": 7178197,
+    "HTML": 360500,
+    "CSS": 109777,
+    "Python": 4214247,
+    "Go": 404859,
+    "Shell": 144620,
+    "Svelte": 562894,
+    "TypeScript": 998175,
+    "Kotlin": 127803,
+    "Dart": 313835,
+    "Swift": 900,
+    "Objective-C": 38,
+    "Vue": 698,
+    "Dockerfile": 1439
+  },
+  "showcaseLangOverrides": {
+    "Hex": {
+      "primary": "Svelte",
+      "langs": [
+        "Svelte",
+        "Go",
+        "Shell",
+        "TypeScript",
+        "CSS",
+        "JavaScript",
+        "HTML"
+      ]
+    }
+  },
+  "privateContribs": 0,
+  "totalContribsGraphql": 144
+}

@@ -8,19 +8,19 @@
 
 <br/><br/>
 
-<!-- Socials -->
-<a href="https://discord.gg/users/1093946948928680008"><img src="https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
-<a href="https://instagram.com/n1n4u"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
-<a href="https://linkedin.com/in/majesh-kumar"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://reddit.com/user/n1n4u"><img src="https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white" alt="Reddit" /></a>
-<a href="https://twitch.tv/n1n4u"><img src="https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white" alt="Twitch" /></a>
-<a href="https://x.com/n1n4u"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
-<a href="https://youtube.com/@Nandujith"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
-<a href="mailto:nandujith4@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<!-- Synced Animated Social Icons -->
+<a href="https://discord.gg/users/1093946948928680008"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-discord-light.svg" /><img src="assets/social-discord-dark.svg" width="46" alt="Discord" /></picture></a>&nbsp;
+<a href="https://instagram.com/n1n4u"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-instagram-light.svg" /><img src="assets/social-instagram-dark.svg" width="46" alt="Instagram" /></picture></a>&nbsp;
+<a href="https://linkedin.com/in/majesh-kumar"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-linkedin-light.svg" /><img src="assets/social-linkedin-dark.svg" width="46" alt="LinkedIn" /></picture></a>&nbsp;
+<a href="https://reddit.com/user/n1n4u"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-reddit-light.svg" /><img src="assets/social-reddit-dark.svg" width="46" alt="Reddit" /></picture></a>&nbsp;
+<a href="https://twitch.tv/n1n4u"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-twitch-light.svg" /><img src="assets/social-twitch-dark.svg" width="46" alt="Twitch" /></picture></a>&nbsp;
+<a href="https://x.com/n1n4u"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-x-light.svg" /><img src="assets/social-x-dark.svg" width="46" alt="X" /></picture></a>&nbsp;
+<a href="https://youtube.com/@Nandujith"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-youtube-light.svg" /><img src="assets/social-youtube-dark.svg" width="46" alt="YouTube" /></picture></a>&nbsp;
+<a href="mailto:me@n1n4u.in"><picture><source media="(prefers-color-scheme: light)" srcset="assets/social-gmail-light.svg" /><img src="assets/social-gmail-dark.svg" width="46" alt="Email" /></picture></a>
 
 <br/><br/>
 
-<!-- 4-Column Live KPI Summary -->
+<!-- 5-Box Live KPI Summary (Public & Private separated) -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/kpi-light.svg" />
   <img src="assets/kpi-dark.svg" width="100%" alt="GitHub KPI summary" />
@@ -44,15 +44,15 @@
 
 <br/><br/>
 
-<!-- Standalone Verified Languages SVG -->
+<!-- Standalone Verified Languages SVG (Public + Private aggregate) -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg" />
-  <img src="assets/languages-dark.svg" width="100%" alt="Verified languages from repositories" />
+  <img src="assets/languages-dark.svg" width="100%" alt="Verified languages from public and private repositories" />
 </picture>
 
 <br/>
 
-<!-- Centered Animated Tech Stack & Core Skills SVG -->
+<!-- Centered Animated Logos-Only Tech Stack & Core Skills SVG -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
   <img src="assets/stack-dark.svg" width="100%" alt="Tech stack and core skills" />

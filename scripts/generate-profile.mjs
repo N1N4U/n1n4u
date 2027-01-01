@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const USERNAME = process.env.GITHUB_USERNAME || 'N1N4U';
 const DISPLAY_NAME = 'Nandu';
 const LOCATION = 'Venjaramoodu · IST';
-const EMAIL = 'nandujith4@gmail.com';
+const EMAIL = 'me@n1n4u.in';
 const BIRTHDAY = '2004-12-09T00:00:00Z';
 const TOKEN = process.env.GH_STATS_TOKEN || process.env.GITHUB_TOKEN || '';
 
@@ -14,7 +14,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'assets');
 const LOGOS_DIR = path.join(OUT_DIR, 'logos');
-const ICON_CACHE_DIR = path.join(ROOT, '.cache-icons');
+const ICONS_PATH = path.join(__dirname, 'icons-data.json');
+const PRIVATE_CACHE_PATH = path.join(__dirname, 'private-stats-cache.json');
+
+// Map a public showcase repo name -> private repo holding its real source code (languages ONLY, never exposes private repo name/url)
+const PRIVATE_LANG_SOURCE = {
+  Hex: 'hex-private',
+};
 
 const THEMES = {
   dark: {
@@ -36,8 +42,7 @@ const THEMES = {
     ringStroke: '#30363d',
     packet: '#ffffff',
     iconBg: '#161b22',
-    chipBg: 'rgba(22, 27, 34, 0.72)',
-    invertColor: 'e6edf3',
+    invertHex: '#e6edf3',
   },
   light: {
     id: 'light',
@@ -58,8 +63,7 @@ const THEMES = {
     ringStroke: '#d0d7de',
     packet: '#1f2328',
     iconBg: '#f6f8fa',
-    chipBg: 'rgba(246, 248, 250, 0.85)',
-    invertColor: '1f2328',
+    invertHex: '#1f2328',
   },
 };
 
@@ -74,6 +78,7 @@ const LANG_COLORS = {
   Svelte: '#ff3e00',
   HTML: '#e34c26',
   Dart: '#00b4ab',
+  Kotlin: '#a97bff',
   Java: '#b07219',
   PowerShell: '#012456',
   'Inno Setup': '#264b99',
@@ -82,65 +87,69 @@ const LANG_COLORS = {
 
 const FEATURED_ORDER = ['dcp', 'AIDE', 't3pro', 'Hex'];
 
-// Official tech definitions (auto-corrected spelling & clean categorization)
-const STACK_GROUPS = {
-  backend: {
-    title: 'BACKEND',
-    accent: 'orange',
-    items: [
-      { label: 'Rust', slug: 'rust', color: 'dea584' },
-      { label: 'Go', slug: 'go', color: '00add8' },
-      { label: 'Hono', slug: 'hono', color: 'e36002' },
-      { label: 'Express', slug: 'express', themeAware: true },
-      { label: 'Flask', slug: 'flask', themeAware: true },
-      { label: 'FastAPI', slug: 'fastapi', color: '009688' },
-      { label: 'Git', slug: 'git', color: 'f05032' },
-    ],
-  },
-  database: {
-    title: 'DATABASE',
-    accent: 'green',
-    items: [
-      { label: 'SQLite', slug: 'sqlite', color: '0f80cc' },
-      { label: 'SQL', slug: 'postgresql', color: '4169e1' },
-      { label: 'MongoDB', slug: 'mongodb', color: '47a248' },
-      { label: 'JSON / YAML', slug: 'json', themeAware: true },
-      { label: 'Redis', slug: 'redis', color: 'ff4438' },
-    ],
-  },
-  frontend: {
-    title: 'FRONTEND',
-    accent: 'blue',
-    items: [
-      { label: 'React', slug: 'react', color: '61dafb' },
-      { label: 'Flutter', slug: 'flutter', color: '02569b' },
-      { label: 'React Native', slug: 'react', color: '61dafb' },
-      { label: 'HTML', slug: 'html5', color: 'e34f26' },
-      { label: 'CSS', slug: 'css', color: '663399' },
-      { label: 'JavaScript', slug: 'javascript', color: 'f7df1e' },
-      { label: 'Tauri', slug: 'tauri', color: '24c8db' },
-      { label: 'Wails', slug: 'wails', color: 'df0000' },
-    ],
-  },
-  devops: {
-    title: 'DEVOPS & INFRA',
-    accent: 'purple',
-    items: [
-      { label: 'Docker', slug: 'docker', color: '2496ed' },
-      { label: 'Nginx', slug: 'nginx', color: '009639' },
-      { label: 'Firewall', slug: 'firewalld', color: 'e74c3c', fallbackGlyph: '🛡' },
-      { label: 'Ubuntu', slug: 'ubuntu', color: 'e95420' },
-      { label: 'Debian', slug: 'debian', color: 'a81d33' },
-      { label: 'Alpine', slug: 'alpinelinux', color: '0d597f' },
-      { label: 'Cloudflare', slug: 'cloudflare', color: 'f38020' },
-    ],
-  },
-  skills: {
-    title: 'SKILLS',
-    accent: 'green',
-    items: ['Backend', 'Frontend', 'DevOps', 'UI / UX', 'Performance Optimization'],
-  },
+// Proper categorization:
+// - Git moved to DevOps & Infra
+// - Tauri & Wails placed in Frameworks (desktop app frameworks)
+// - Row 1: Backend | Database | Frontend
+// - Row 2: Frameworks
+// - Row 3: DevOps & Infra
+// - Row 4: Core Skills
+const STACK_LAYOUT = {
+  backend: [
+    { slug: 'rust', title: 'Rust' },
+    { slug: 'go', title: 'Go' },
+    { slug: 'python', title: 'Python' },
+    { slug: 'typescript', title: 'TypeScript' },
+    { slug: 'javascript', title: 'JavaScript' },
+  ],
+  database: [
+    { slug: 'sqlite', title: 'SQLite' },
+    { slug: 'postgresql', title: 'SQL / PostgreSQL' },
+    { slug: 'mongodb', title: 'MongoDB' },
+    { slug: 'json', title: 'JSON / YAML' },
+    { slug: 'redis', title: 'Redis' },
+  ],
+  frontend: [
+    { slug: 'react', title: 'React' },
+    { slug: 'flutter', title: 'Flutter' },
+    { slug: 'html5', title: 'HTML5' },
+    { slug: 'css', title: 'CSS' },
+    { slug: 'javascript', title: 'JavaScript' },
+  ],
+  frameworks: [
+    { slug: 'hono', title: 'Hono' },
+    { slug: 'express', title: 'Express' },
+    { slug: 'flask', title: 'Flask' },
+    { slug: 'fastapi', title: 'FastAPI' },
+    { slug: 'tauri', title: 'Tauri' },
+    { slug: 'wails', title: 'Wails' },
+    { slug: 'react', title: 'React Native' },
+    { slug: 'nextdotjs', title: 'Next.js' },
+    { slug: 'svelte', title: 'Svelte' },
+  ],
+  devops: [
+    { slug: 'docker', title: 'Docker' },
+    { slug: 'nginx', title: 'Nginx' },
+    { slug: 'git', title: 'Git' },
+    { slug: 'firewall', title: 'Firewall' },
+    { slug: 'ubuntu', title: 'Ubuntu' },
+    { slug: 'debian', title: 'Debian' },
+    { slug: 'alpinelinux', title: 'Alpine' },
+    { slug: 'cloudflare', title: 'Cloudflare' },
+  ],
+  skills: ['Backend', 'Frontend', 'DevOps', 'UI / UX', 'Performance Optimization'],
 };
+
+const SOCIALS = [
+  { slug: 'discord', label: 'Discord', url: 'https://discord.gg/users/1093946948928680008' },
+  { slug: 'instagram', label: 'Instagram', url: 'https://instagram.com/n1n4u' },
+  { slug: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/majesh-kumar' },
+  { slug: 'reddit', label: 'Reddit', url: 'https://reddit.com/user/n1n4u' },
+  { slug: 'twitch', label: 'Twitch', url: 'https://twitch.tv/n1n4u' },
+  { slug: 'x', label: 'X', url: 'https://x.com/n1n4u' },
+  { slug: 'youtube', label: 'YouTube', url: 'https://youtube.com/@Nandujith' },
+  { slug: 'gmail', label: 'Email', url: `mailto:${EMAIL}` },
+];
 
 function esc(value = '') {
   return String(value)
@@ -166,26 +175,24 @@ async function fetchJson(url) {
   return res.json();
 }
 
+async function fetchGraphql(query) {
+  if (!TOKEN) return null;
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { ...headers(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query }),
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  return json.data || null;
+}
+
 async function fetchDataUri(url) {
   const res = await fetch(url, { headers: { 'User-Agent': 'n1n4u-profile-generator' } });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   const mime = (res.headers.get('content-type') || 'image/png').split(';')[0].trim();
   const buf = Buffer.from(await res.arrayBuffer());
   return `data:${mime};base64,${buf.toString('base64')}`;
-}
-
-async function fetchSimpleIconDataUri(slug, hexColor) {
-  // Prefer in-memory/temp download with fallback to null if slug doesn't exist
-  try {
-    const url = `https://cdn.simpleicons.org/${slug}/${hexColor}`;
-    const res = await fetch(url, { headers: { 'User-Agent': 'n1n4u-profile-generator' } });
-    if (!res.ok) return null;
-    const svgText = await res.text();
-    if (!svgText.includes('<svg')) return null;
-    return `data:image/svg+xml;base64,${Buffer.from(svgText, 'utf8').toString('base64')}`;
-  } catch {
-    return null;
-  }
 }
 
 async function resolveProjectLogo(repoName) {
@@ -217,38 +224,103 @@ async function resolveProjectLogo(repoName) {
   };
 }
 
-async function fetchPrivateRepoCount() {
+// Inline vector icon helper (zero <image href="data:image/svg+xml">, 100% GitHub Camo-safe!)
+function inlineIcon(iconsData, slug, x, y, size, t, title = '') {
+  const icon = iconsData[slug];
+  if (!icon) {
+    return `<circle cx="${x + size / 2}" cy="${y + size / 2}" r="${size / 4}" fill="${t.muted}"/>`;
+  }
+  const [, , vw, vh] = icon.viewBox.split(/\s+/).map(Number);
+  const scale = size / Math.max(vw || 24, vh || 24);
+  const fill = icon.color === 'theme' ? t.invertHex : `#${icon.color}`;
+  const pathEls = icon.paths.map((d) => `<path d="${d}" fill="${fill}"/>`).join('');
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale.toFixed(4)})">${title ? `<title>${esc(title)}</title>` : ''}${pathEls}</g>`;
+}
+
+// Privacy-safe private repo stats loader & saver (stores ONLY aggregate byte counts + counts, NEVER repo names/URLs!)
+async function loadPrivateStats() {
   if (TOKEN) {
     try {
       let page = 1;
-      let count = 0;
+      const privateRepos = [];
       while (true) {
         const list = await fetchJson(
           `https://api.github.com/user/repos?visibility=private&affiliation=owner&per_page=100&page=${page}`
         );
         if (!Array.isArray(list) || list.length === 0) break;
-        count += list.length;
+        privateRepos.push(...list.filter((r) => !r.fork));
         if (list.length < 100) break;
         page += 1;
       }
-      if (count >= 0) return count;
+      if (privateRepos.length > 0) {
+        const langBytes = {};
+        const showcaseLangOverrides = {};
+        const privateNameMap = new Map(privateRepos.map((r) => [r.name.toLowerCase(), r]));
+        const reverseMap = new Map(
+          Object.entries(PRIVATE_LANG_SOURCE).map(([pub, priv]) => [priv.toLowerCase(), pub])
+        );
+
+        for (const r of privateRepos) {
+          try {
+            const l = await fetchJson(r.languages_url);
+            for (const [k, v] of Object.entries(l)) {
+              langBytes[k] = (langBytes[k] || 0) + v;
+            }
+            const pubAlias = reverseMap.get(r.name.toLowerCase());
+            if (pubAlias) {
+              const sorted = Object.entries(l).sort((a, b) => b[1] - a[1]);
+              if (sorted.length > 0) {
+                showcaseLangOverrides[pubAlias] = {
+                  primary: sorted[0][0],
+                  langs: sorted.map(([k]) => k),
+                };
+              }
+            }
+          } catch {
+            // ignore individual lookup errors
+          }
+        }
+
+        // Also check GraphQL private contribution counts
+        let privateContribs = 0;
+        let totalContribsGraphql = 0;
+        try {
+          const gql = await fetchGraphql(
+            `query { viewer { contributionsCollection { restrictedContributionsCount totalCommitContributions contributionCalendar { totalContributions } } } }`
+          );
+          if (gql?.viewer?.contributionsCollection) {
+            privateContribs = gql.viewer.contributionsCollection.restrictedContributionsCount || 0;
+            totalContribsGraphql = gql.viewer.contributionsCollection.contributionCalendar?.totalContributions || 0;
+          }
+        } catch {
+          // non-fatal
+        }
+
+        const cached = {
+          privateRepoCount: privateRepos.length,
+          privateLangBytes: langBytes,
+          showcaseLangOverrides,
+          privateContribs,
+          totalContribsGraphql,
+        };
+        await fs.writeFile(PRIVATE_CACHE_PATH, JSON.stringify(cached, null, 2), 'utf8');
+        return cached;
+      }
     } catch {
-      // fall through to existing baked count if token lacks private repo scope
+      // fall back to cached aggregate file if running with unprivileged default token
     }
   }
-  // Check env override passed from local script or fallback to cached value in assets
-  if (process.env.PRIVATE_REPO_COUNT !== undefined) {
-    const n = Number(process.env.PRIVATE_REPO_COUNT);
-    if (Number.isFinite(n) && n >= 0) return n;
-  }
   try {
-    const prev = await fs.readFile(path.join(OUT_DIR, 'kpi-dark.svg'), 'utf8');
-    const m = prev.match(/>\d+\s*\/\s*(\d+)<\/text>/);
-    if (m) return Number(m[1]);
+    return JSON.parse(await fs.readFile(PRIVATE_CACHE_PATH, 'utf8'));
   } catch {
-    // ignore
+    return {
+      privateRepoCount: null,
+      privateLangBytes: {},
+      showcaseLangOverrides: {},
+      privateContribs: 0,
+      totalContribsGraphql: 0,
+    };
   }
-  return null;
 }
 
 async function fetchContributions(username) {
@@ -369,22 +441,22 @@ function identiconSvg(seed, color, bg) {
   return `<rect width="55" height="55" rx="10" fill="${bg}" stroke="${color}" stroke-opacity="0.3" stroke-width="1"/>${rects.join('')}`;
 }
 
-function dots(label, value, width = 54) {
-  const count = Math.max(2, width - label.length - String(value).length - 3);
+function dots(label, value, width = 56) {
+  const count = Math.max(2, width - label.length - String(value).length - 2);
   return '.'.repeat(count);
 }
 
 // ------------------------------------------------------------
-// 1. HERO NEOFETCH CARD (real base64 avatar + 2 uptimes!)
+// 1. HERO NEOFETCH CARD (no leading dots, me@n1n4u.in, Public/Private spelled out, labeled 26w pulse)
 // ------------------------------------------------------------
 function renderHero(data, t) {
-  const { user, privateRepos, totalStars, totalForks, topRepo, topLangs, contribs, githubUptime, aliveUptime, eventsCount, avatarDataUri } = data;
+  const { user, privateRepos, totalStars, totalForks, topRepo, topLangs, totalContribs, githubUptime, aliveUptime, eventsCount, avatarDataUri, contribs } = data;
   const topLangStr = topLangs.slice(0, 3).map((l) => `${l.name} ${Math.round(l.rawPct)}%`).join(', ');
   const topRepoStr = `${topRepo.name} (${topRepo.stargazers_count} ★)`;
-  const reposLabel = privateRepos !== null ? `${user.public_repos} pub / ${privateRepos} priv` : `${user.public_repos}`;
+  const reposLabel = privateRepos !== null ? `${user.public_repos} public / ${privateRepos} private` : `${user.public_repos} public`;
 
   const sparkDays = contribs.days.slice(-26 * 7);
-  const blockChars = [' ', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+  const blockChars = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
   const bucket = [];
   for (let i = 0; i < 26; i++) {
     const slice = sparkDays.slice(i * 7, (i + 1) * 7);
@@ -393,7 +465,7 @@ function renderHero(data, t) {
     const idx = ratio === 0 ? 0 : Math.min(7, Math.max(1, Math.round(ratio * 7)));
     bucket.push(blockChars[idx]);
   }
-  const sparkline = bucket.join(' ');
+  const sparkline = bucket.join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" role="img" aria-label="Neofetch GitHub profile card for ${USERNAME}">
   <defs>
@@ -409,56 +481,75 @@ function renderHero(data, t) {
   <text x="142" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="${t.text}">${DISPLAY_NAME}</text>
   <text x="142" y="338" text-anchor="middle" font-family="'Consolas', 'Menlo', ui-monospace, monospace" font-size="13" fill="${t.blue}">@${USERNAME}</text>
 
-  <!-- Right panel: neofetch telemetry -->
+  <!-- Right panel: clean neofetch telemetry (no leading dots) -->
   <text x="284" y="46" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.divider}">─</tspan><tspan fill="${t.blue}"> ${USERNAME}@github </tspan><tspan fill="${t.divider}">──────────────────────────────────────────────</tspan></text>
-  <text x="284" y="69" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. GitHub: </tspan><tspan fill="${t.leader}">${dots('GitHub', githubUptime, 55)}</tspan><tspan fill="${t.text}"> ${esc(githubUptime)}</tspan></text>
-  <text x="284" y="92" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Alive: </tspan><tspan fill="${t.leader}">${dots('Alive', aliveUptime, 55)}</tspan><tspan fill="${t.text}"> ${esc(aliveUptime)}</tspan></text>
-  <text x="284" y="115" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Location: </tspan><tspan fill="${t.leader}">${dots('Location', LOCATION, 55)}</tspan><tspan fill="${t.text}"> ${esc(LOCATION)}</tspan></text>
-  <text x="284" y="138" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Languages: </tspan><tspan fill="${t.leader}">${dots('Languages', topLangStr, 55)}</tspan><tspan fill="${t.text}"> ${esc(topLangStr)}</tspan></text>
+  <text x="284" y="69" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">GitHub: </tspan><tspan fill="${t.leader}">${dots('GitHub', githubUptime, 56)}</tspan><tspan fill="${t.text}"> ${esc(githubUptime)}</tspan></text>
+  <text x="284" y="92" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Alive: </tspan><tspan fill="${t.leader}">${dots('Alive', aliveUptime, 56)}</tspan><tspan fill="${t.text}"> ${esc(aliveUptime)}</tspan></text>
+  <text x="284" y="115" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Location: </tspan><tspan fill="${t.leader}">${dots('Location', LOCATION, 56)}</tspan><tspan fill="${t.text}"> ${esc(LOCATION)}</tspan></text>
+  <text x="284" y="138" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Languages: </tspan><tspan fill="${t.leader}">${dots('Languages', topLangStr, 56)}</tspan><tspan fill="${t.text}"> ${esc(topLangStr)}</tspan></text>
 
   <text x="284" y="172" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.divider}">─</tspan><tspan fill="${t.blue}"> Contact </tspan><tspan fill="${t.divider}">────────────────────────────────────────────────────</tspan></text>
-  <text x="284" y="195" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Email: </tspan><tspan fill="${t.leader}">${dots('Email', EMAIL, 55)}</tspan><tspan fill="${t.text}"> ${esc(EMAIL)}</tspan></text>
-  <text x="284" y="218" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. GitHub: </tspan><tspan fill="${t.leader}">${dots('GitHub', `github.com/${USERNAME}`, 55)}</tspan><tspan fill="${t.text}"> github.com/${USERNAME}</tspan></text>
+  <text x="284" y="195" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Email: </tspan><tspan fill="${t.leader}">${dots('Email', EMAIL, 56)}</tspan><tspan fill="${t.text}"> ${esc(EMAIL)}</tspan></text>
+  <text x="284" y="218" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">GitHub: </tspan><tspan fill="${t.leader}">${dots('GitHub', `github.com/${USERNAME}`, 56)}</tspan><tspan fill="${t.text}"> github.com/${USERNAME}</tspan></text>
 
   <text x="284" y="252" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.divider}">─</tspan><tspan fill="${t.blue}"> GitHub Stats </tspan><tspan fill="${t.divider}">───────────────────────────────────────────────</tspan></text>
-  <text x="284" y="275" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Repos: </tspan><tspan fill="${t.leader}">${dots('Repos', reposLabel, 55)}</tspan><tspan fill="${t.blueBright}"> ${esc(reposLabel)}</tspan></text>
-  <text x="284" y="298" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Stars: </tspan><tspan fill="${t.leader}">${dots('Stars', totalStars, 24)}</tspan><tspan fill="${t.blueBright}"> ${totalStars}</tspan><tspan fill="${t.divider}"> | </tspan><tspan fill="${t.orange}">. Forks: </tspan><tspan fill="${t.leader}">${dots('Forks', totalForks, 27)}</tspan><tspan fill="${t.blueBright}"> ${totalForks}</tspan></text>
-  <text x="284" y="321" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Followers: </tspan><tspan fill="${t.leader}">${dots('Followers', user.followers, 24)}</tspan><tspan fill="${t.blueBright}"> ${user.followers}</tspan><tspan fill="${t.divider}"> | </tspan><tspan fill="${t.orange}">. Top: </tspan><tspan fill="${t.leader}">${dots('Top', topRepoStr, 27)}</tspan><tspan fill="${t.text}"> ${esc(topRepoStr)}</tspan></text>
+  <text x="284" y="275" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Repos: </tspan><tspan fill="${t.leader}">${dots('Repos', reposLabel, 56)}</tspan><tspan fill="${t.blueBright}"> ${esc(reposLabel)}</tspan></text>
+  <text x="284" y="298" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Stars: </tspan><tspan fill="${t.leader}">${dots('Stars', totalStars, 24)}</tspan><tspan fill="${t.blueBright}"> ${totalStars}</tspan><tspan fill="${t.divider}">  |  </tspan><tspan fill="${t.orange}">Forks: </tspan><tspan fill="${t.leader}">${dots('Forks', totalForks, 27)}</tspan><tspan fill="${t.blueBright}"> ${totalForks}</tspan></text>
+  <text x="284" y="321" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Followers: </tspan><tspan fill="${t.leader}">${dots('Followers', user.followers, 24)}</tspan><tspan fill="${t.blueBright}"> ${user.followers}</tspan><tspan fill="${t.divider}">  |  </tspan><tspan fill="${t.orange}">Top: </tspan><tspan fill="${t.leader}">${dots('Top', topRepoStr, 27)}</tspan><tspan fill="${t.text}"> ${esc(topRepoStr)}</tspan></text>
 
   <text x="284" y="355" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.divider}">─</tspan><tspan fill="${t.blue}"> Last 12 Months </tspan><tspan fill="${t.divider}">─────────────────────────────────────────────</tspan></text>
-  <text x="284" y="378" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">. Contribs: </tspan><tspan fill="${t.leader}">${dots('Contribs', contribs.totalYear, 24)}</tspan><tspan fill="${t.blueBright}"> ${contribs.totalYear}</tspan><tspan fill="${t.divider}"> | </tspan><tspan fill="${t.orange}">. Events: </tspan><tspan fill="${t.leader}">${dots('Events', eventsCount, 27)}</tspan><tspan fill="${t.blueBright}"> ${eventsCount}</tspan></text>
-  <text x="284" y="405" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.green}">${esc(sparkline)}</tspan></text>
+  <text x="284" y="378" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="14.6"><tspan fill="${t.orange}">Contribs: </tspan><tspan fill="${t.leader}">${dots('Contribs', totalContribs, 24)}</tspan><tspan fill="${t.blueBright}"> ${totalContribs}</tspan><tspan fill="${t.divider}">  |  </tspan><tspan fill="${t.orange}">Events: </tspan><tspan fill="${t.leader}">${dots('Events', eventsCount, 27)}</tspan><tspan fill="${t.blueBright}"> ${eventsCount}</tspan></text>
+  <text x="284" y="405" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', ui-monospace, monospace" xml:space="preserve" font-size="12.5"><tspan fill="${t.muted}">26w activity  </tspan><tspan fill="${t.green}" font-size="14.6" letter-spacing="2.2">${esc(sparkline)}</tspan></text>
 </svg>`;
 }
 
 // ------------------------------------------------------------
-// 2. KPI BAR (public / private repos + lowercase "3d"!)
+// 2. SYNCED ANIMATED SOCIAL ICONS (clickable individual SVGs!)
+// ------------------------------------------------------------
+function renderSocialIcon(social, index, iconsData, t) {
+  const delay = (index * 0.16).toFixed(2);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46" role="img" aria-label="${esc(social.label)}">
+  <style>
+    @keyframes socialFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .s-wrap { animation: socialFloat 2.6s ease-in-out ${delay}s infinite; }
+    @media (prefers-reduced-motion: reduce) { .s-wrap { animation: none; } }
+  </style>
+  <g class="s-wrap">
+    <rect x="2" y="4" width="42" height="40" rx="10" fill="none" stroke="${t.border}" stroke-width="1.2"/>
+    ${inlineIcon(iconsData, social.slug, 13, 14, 20, t, social.label)}
+  </g>
+</svg>`;
+}
+
+// ------------------------------------------------------------
+// 3. KPI BAR — 5 SEPARATE BOXES (Public & Private separated!)
 // ------------------------------------------------------------
 function renderKpiBar(data, t) {
-  const repoVal = data.privateRepos !== null ? `${data.user.public_repos} / ${data.privateRepos}` : String(data.user.public_repos);
-  const repoLbl = data.privateRepos !== null ? 'REPOS (PUB / PRIV)' : 'PUBLIC REPOS';
   const items = [
-    { value: data.contribs.totalYear.toLocaleString('en-US'), label: 'CONTRIBUTIONS (1Y)' },
-    { value: repoVal, label: repoLbl },
+    { value: data.totalContribs.toLocaleString('en-US'), label: 'CONTRIBUTIONS (1Y)' },
+    { value: String(data.user.public_repos), label: 'PUBLIC REPOS' },
+    { value: data.privateRepos !== null ? String(data.privateRepos) : '—', label: 'PRIVATE REPOS' },
     { value: String(data.totalStars), label: 'TOTAL STARS' },
     { value: `${data.contribs.bestStreak}d`, label: 'BEST STREAK' },
   ];
-  const colW = 220;
-  const cells = items.map((it, i) => {
-    const x = i * colW + 30;
-    const divider = i > 0 ? `<line x1="${i * colW}" y1="22" x2="${i * colW}" y2="70" stroke="${t.divider}"/>` : '';
-    return `${divider}
-    <text x="${x}" y="42" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="24" font-weight="700" fill="${t.text}">${esc(it.value)}</text>
-    <text x="${x}" y="64" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.2" letter-spacing="1" fill="${t.muted}">${esc(it.label)}</text>`;
+  const gap = 10;
+  const boxW = (880 - gap * (items.length - 1)) / items.length;
+  const boxes = items.map((it, i) => {
+    const x = i * (boxW + gap);
+    return `<rect x="${(x + 0.5).toFixed(1)}" y="0.5" width="${(boxW - 1).toFixed(1)}" height="87" rx="10" fill="none" stroke="${t.border}"/>
+    <text x="${(x + boxW / 2).toFixed(1)}" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="${t.text}">${esc(it.value)}</text>
+    <text x="${(x + boxW / 2).toFixed(1)}" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="${t.muted}">${esc(it.label)}</text>`;
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="90" viewBox="0 0 880 90" role="img" aria-label="GitHub profile KPI summary">
-  <rect x="0.5" y="0.5" width="879" height="89" rx="10" fill="none" stroke="${t.border}"/>
-  ${cells.join('')}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="88" viewBox="0 0 880 88" role="img" aria-label="GitHub profile KPI summary">
+  ${boxes.join('')}
 </svg>`;
 }
 
 // ------------------------------------------------------------
-// 3. STANDALONE LANGUAGES CARD (transparent + grey border)
+// 4. STANDALONE LANGUAGES CARD (Public + Private aggregated!)
 // ------------------------------------------------------------
 function renderLanguages(data, t) {
   const topLangs = data.topLangs.slice(0, 6);
@@ -483,13 +574,17 @@ function renderLanguages(data, t) {
       <text x="${x + 17}" y="${y}" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" fill="${t.subtext}">${esc(l.name)} <tspan fill="${t.text}" font-weight="600">${l.pct}%</tspan></text>`;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="126" viewBox="0 0 880 126" role="img" aria-label="Top languages verified from repositories">
+  const scopeLabel = data.hasPrivateLangs
+    ? `${data.allLangCount} DETECTED · PUBLIC + PRIVATE`
+    : `${data.allLangCount} DETECTED · VERIFIED FROM REPOS`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="126" viewBox="0 0 880 126" role="img" aria-label="Top languages verified from public and private repositories">
   <defs>
     <clipPath id="langBarClip"><rect x="28" y="48" width="${barWidth}" height="10" rx="5"/></clipPath>
   </defs>
   <rect x="0.5" y="0.5" width="879" height="125" rx="10" fill="none" stroke="${t.border}"/>
   <text x="28" y="30" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${t.green}">&gt; LANGUAGES</text>
-  <text x="852" y="30" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="${t.muted}">${data.allLangCount} DETECTED · VERIFIED FROM REPOS</text>
+  <text x="852" y="30" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.2" fill="${t.muted}">${scopeLabel}</text>
   <rect x="28" y="48" width="${barWidth}" height="10" rx="5" fill="${t.heat[0]}"/>
   <g clip-path="url(#langBarClip)">${barSegments.join('')}</g>
   ${legendItems.join('')}
@@ -497,7 +592,8 @@ function renderLanguages(data, t) {
 }
 
 // ------------------------------------------------------------
-// 4. PROJECT METRO: Language (+ sub-branches) -> Avatar -> Repo
+// 5. PROJECT METRO (Language + sub-branches -> Avatar -> Repo)
+//    Hex pulls real languages anonymously from hex-private!
 // ------------------------------------------------------------
 function renderMetroMap(data, t) {
   const repos = data.featuredRepos.slice(0, 4);
@@ -507,7 +603,7 @@ function renderMetroMap(data, t) {
 
   const trackSvg = repos.map((repo, i) => {
     const y = rowYs[i];
-    const mainLang = repo.language || 'Code';
+    const mainLang = repo._displayLang || repo.language || 'Code';
     const color = LANG_COLORS[mainLang] || '#8b949e';
     const subLangs = (repo._langs || []).filter((l) => l !== mainLang).slice(0, 2);
 
@@ -515,13 +611,12 @@ function renderMetroMap(data, t) {
     const dOut = `M ${cx} ${cy} L ${cx + 46} ${cy + (i - 1.5) * 8} L 592 ${y} L 700 ${y}`;
     const dur = `${(3.1 + i * 0.45).toFixed(2)}s`;
 
-    // Small sub-branches on the left feeding into the primary language line
     const subBranchSvg = subLangs.map((sub, j) => {
       const subY = y + (j === 0 ? 22 : -22);
       const subColor = LANG_COLORS[sub] || t.muted;
       const mergeX = 216 + j * 34;
       return `
-        <path d="M 118 ${subY} L ${mergeX - 10} ${subY} L ${mergeX} ${y}" fill="none" stroke="${subColor}" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+        <path d="M 118 ${subY} L ${mergeX - 10} ${subY} L ${mergeX} ${y}" fill="none" stroke="${subColor}" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
         <circle cx="118" cy="${subY}" r="3" fill="${subColor}"/>
         <text x="111" y="${subY + 3.5}" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="${t.subtext}">${esc(sub)}</text>`;
     }).join('');
@@ -532,22 +627,17 @@ function renderMetroMap(data, t) {
 
     return `
       ${subBranchSvg}
-      <!-- Main language line -> Center -> Repo -->
       <path d="${dIn}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
       <path d="${dOut}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
-      <!-- Animated packet left -> center -->
       <circle r="4" fill="${t.packet}" stroke="${color}" stroke-width="1.8">
         <animateMotion dur="${dur}" repeatCount="indefinite" path="${dIn}"/>
       </circle>
-      <!-- Animated packet center -> right -->
       <circle r="4" fill="${t.packet}" stroke="${color}" stroke-width="1.8" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" dur="${dur}" begin="${(0.6 + i * 0.4).toFixed(1)}s" repeatCount="indefinite"/>
         <animateMotion dur="${dur}" begin="${(0.6 + i * 0.4).toFixed(1)}s" repeatCount="indefinite" path="${dOut}"/>
       </circle>
-      <!-- Primary Language Pill (left) -->
       <rect x="28" y="${y - 12}" width="${tagW}" height="24" rx="12" fill="${color}"/>
       <text x="${28 + tagW / 2}" y="${y + 4}" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="800" fill="#0d1117">${esc(langLabel)}</text>
-      <!-- Repo Station & Label (right) -->
       <circle cx="700" cy="${y}" r="7" fill="${t.nodeCenter}" stroke="${color}" stroke-width="3"/>
       <text x="716" y="${y - 2}" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="700" fill="${t.text}">${esc(repo.name)}</text>
       <text x="716" y="${y + 13}" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="600" fill="${color}">${metrics}</text>`;
@@ -565,13 +655,9 @@ function renderMetroMap(data, t) {
   <rect x="0.5" y="0.5" width="879" height="349" rx="10" fill="none" stroke="${t.border}"/>
   <text x="28" y="28" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${t.green}">&gt; PROJECT METRO</text>
   <text x="852" y="28" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" fill="${t.muted}">LANGUAGES (+ SUB-BRANCHES) → REPOS</text>
-
   <circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="${t.ringStroke}" stroke-width="1" stroke-dasharray="4 4"/>
   <circle class="radar" cx="${cx}" cy="${cy}" r="36" fill="none" stroke="${t.green}" stroke-width="1.5"/>
-
   ${trackSvg.join('')}
-
-  <!-- Center GitHub Avatar Hub -->
   <circle cx="${cx}" cy="${cy}" r="37" fill="${t.nodeCenter}" stroke="${t.green}" stroke-width="2.5"/>
   ${data.avatarDataUri
     ? `<image href="${data.avatarDataUri}" x="${cx - 34}" y="${cy - 34}" width="68" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#metroAvatarClip)"/>`
@@ -582,10 +668,10 @@ function renderMetroMap(data, t) {
 }
 
 // ------------------------------------------------------------
-// 5. PROJECT CARD (custom logo from assets/logos/ or identicon!)
+// 6. PROJECT CARD (custom logo from assets/logos/ or identicon fallback)
 // ------------------------------------------------------------
 function renderProjectCard(repo, t) {
-  const lang = repo.language || 'Code';
+  const lang = repo._displayLang || repo.language || 'Code';
   const color = LANG_COLORS[lang] || t.blue;
   const lines = wrapText(repo.description, 46, 2);
   const descSvg = lines
@@ -617,100 +703,90 @@ function renderProjectCard(repo, t) {
 }
 
 // ------------------------------------------------------------
-// 6. CENTERED ANIMATED TECH STACK & SKILLS SVG
-//    Row 1: Backend | Database
-//    Row 2: Frontend
+// 7. ANIMATED LOGOS-ONLY TECH STACK SVG (pure inline vectors!)
+//    Row 1: Backend | Database | Frontend
+//    Row 2: Frameworks
 //    Row 3: DevOps & Infra
-//    Row 4: Skills
+//    Row 4: Core Skills
 // ------------------------------------------------------------
-function chipWidth(label, hasIcon = true) {
-  return Math.round((hasIcon ? 32 : 18) + label.length * 6.9 + 8);
-}
-
-function renderChipRow(items, centerX, y, t, iconMap, rowDelayOffset = 0, isSkill = false) {
-  const gap = 8;
-  const widths = items.map((it) => chipWidth(typeof it === 'string' ? it : it.label, !isSkill));
-  const totalW = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
-  let x = centerX - totalW / 2;
-
+function renderLogoRow(items, centerX, y, size, gap, iconsData, t, delayStart = 0) {
+  const totalW = items.length * size + (items.length - 1) * gap;
+  const startX = centerX - totalW / 2;
   return items.map((it, i) => {
-    const label = typeof it === 'string' ? it : it.label;
-    const w = widths[i];
-    const delay = (rowDelayOffset + i * 0.16).toFixed(2);
-    const chipX = x;
-    x += w + gap;
-
-    if (isSkill) {
-      return `<g class="chip" style="animation-delay:${delay}s">
-        <rect x="${chipX.toFixed(1)}" y="${y}" width="${w}" height="28" rx="14" fill="none" stroke="${t.green}" stroke-opacity="0.55"/>
-        <text x="${(chipX + w / 2).toFixed(1)}" y="${y + 18}" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="600" fill="${t.text}">${esc(label)}</text>
-      </g>`;
-    }
-
-    const iconKey = `${it.slug}:${it.themeAware ? t.invertColor : it.color}`;
-    const iconUri = iconMap[iconKey];
-    const iconEl = iconUri
-      ? `<image href="${iconUri}" x="${(chipX + 9).toFixed(1)}" y="${y + 6}" width="16" height="16"/>`
-      : `<circle cx="${(chipX + 17).toFixed(1)}" cy="${y + 14}" r="4.5" fill="#${it.color || '8b949e'}"/>`;
-
-    return `<g class="chip" style="animation-delay:${delay}s">
-      <rect x="${chipX.toFixed(1)}" y="${y}" width="${w}" height="28" rx="7" fill="${t.chipBg}" stroke="${t.border}"/>
-      ${iconEl}
-      <text x="${(chipX + 30).toFixed(1)}" y="${y + 18}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="${t.text}">${esc(label)}</text>
+    const x = startX + i * (size + gap);
+    const delay = (delayStart + i * 0.14).toFixed(2);
+    return `<g class="logo-item" style="animation-delay:${delay}s">
+      ${inlineIcon(iconsData, it.slug, x, y, size, t, it.title)}
     </g>`;
   }).join('');
 }
 
-function renderTechStack(t, iconMap) {
-  // Backend (wrapped into 2 neat centered rows inside left half)
-  const bRow1 = STACK_GROUPS.backend.items.slice(0, 4);
-  const bRow2 = STACK_GROUPS.backend.items.slice(4);
-  // Database (wrapped into 2 neat centered rows inside right half)
-  const dRow1 = STACK_GROUPS.database.items.slice(0, 3);
-  const dRow2 = STACK_GROUPS.database.items.slice(3);
+function renderSkillPills(skills, centerX, y, t) {
+  const gap = 10;
+  const widths = skills.map((s) => Math.round(24 + s.length * 6.9));
+  const totalW = widths.reduce((a, b) => a + b, 0) + gap * (skills.length - 1);
+  let x = centerX - totalW / 2;
+  return skills.map((s, i) => {
+    const w = widths[i];
+    const px = x;
+    x += w + gap;
+    return `<rect x="${px.toFixed(1)}" y="${y}" width="${w}" height="26" rx="13" fill="none" stroke="${t.green}" stroke-opacity="0.5"/>
+      <text x="${(px + w / 2).toFixed(1)}" y="${y + 17}" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.8" font-weight="600" fill="${t.text}">${esc(s)}</text>`;
+  }).join('');
+}
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" role="img" aria-label="Tech stack and skills for ${USERNAME}">
+function renderTechStack(t, iconsData) {
+  const colW = 266;
+  const colGap = 13;
+  const x1 = 28;
+  const x2 = x1 + colW + colGap;
+  const x3 = x2 + colW + colGap;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img" aria-label="Tech stack logos and core skills for ${USERNAME}">
   <style>
-    @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.4px); } }
-    .chip { animation: floatSoft 3.8s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .chip { animation: none; } }
+    @keyframes logoBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    .logo-item { animation: logoBob 3.0s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .logo-item { animation: none; } }
   </style>
-  <rect x="0.5" y="0.5" width="879" height="403" rx="10" fill="none" stroke="${t.border}"/>
-  <text x="28" y="28" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${t.green}">&gt; TECH STACK &amp; SKILLS</text>
+  <rect x="0.5" y="0.5" width="879" height="339" rx="10" fill="none" stroke="${t.border}"/>
+  <text x="28" y="28" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${t.green}">&gt; TECH STACK</text>
 
-  <!-- Row 1: Backend | Database -->
-  <rect x="28" y="48" width="404" height="108" rx="8" fill="none" stroke="${t.border}"/>
-  <text x="230" y="68" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.3" fill="${t.orange}">BACKEND</text>
-  ${renderChipRow(bRow1, 230, 80, t, iconMap, 0)}
-  ${renderChipRow(bRow2, 230, 116, t, iconMap, 0.5)}
+  <!-- Row 1: Backend | Database | Frontend -->
+  <rect x="${x1}" y="46" width="${colW}" height="76" rx="8" fill="none" stroke="${t.border}"/>
+  <text x="${x1 + colW / 2}" y="66" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="${t.orange}">BACKEND</text>
+  ${renderLogoRow(STACK_LAYOUT.backend, x1 + colW / 2, 78, 28, 16, iconsData, t, 0)}
 
-  <rect x="448" y="48" width="404" height="108" rx="8" fill="none" stroke="${t.border}"/>
-  <text x="650" y="68" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.3" fill="${t.green}">DATABASE</text>
-  ${renderChipRow(dRow1, 650, 80, t, iconMap, 0.8)}
-  ${renderChipRow(dRow2, 650, 116, t, iconMap, 1.2)}
+  <rect x="${x2}" y="46" width="${colW}" height="76" rx="8" fill="none" stroke="${t.border}"/>
+  <text x="${x2 + colW / 2}" y="66" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="${t.green}">DATABASE</text>
+  ${renderLogoRow(STACK_LAYOUT.database, x2 + colW / 2, 78, 28, 16, iconsData, t, 0.3)}
 
-  <!-- Row 2: Frontend -->
-  <rect x="28" y="170" width="824" height="68" rx="8" fill="none" stroke="${t.border}"/>
-  <text x="440" y="189" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.3" fill="${t.blue}">FRONTEND</text>
-  ${renderChipRow(STACK_GROUPS.frontend.items, 440, 199, t, iconMap, 1.4)}
+  <rect x="${x3}" y="46" width="${colW}" height="76" rx="8" fill="none" stroke="${t.border}"/>
+  <text x="${x3 + colW / 2}" y="66" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="${t.blue}">FRONTEND</text>
+  ${renderLogoRow(STACK_LAYOUT.frontend, x3 + colW / 2, 78, 28, 16, iconsData, t, 0.6)}
+
+  <!-- Row 2: Frameworks -->
+  <rect x="28" y="136" width="824" height="72" rx="8" fill="none" stroke="${t.border}"/>
+  <text x="440" y="155" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="${t.blueBright}">FRAMEWORKS</text>
+  ${renderLogoRow(STACK_LAYOUT.frameworks, 440, 167, 29, 32, iconsData, t, 0.2)}
 
   <!-- Row 3: DevOps & Infra -->
-  <rect x="28" y="252" width="824" height="68" rx="8" fill="none" stroke="${t.border}"/>
-  <text x="440" y="271" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.3" fill="${t.purple}">DEVOPS &amp; INFRA</text>
-  ${renderChipRow(STACK_GROUPS.devops.items, 440, 281, t, iconMap, 2.0)}
+  <rect x="28" y="222" width="824" height="72" rx="8" fill="none" stroke="${t.border}"/>
+  <text x="440" y="241" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="${t.purple}">DEVOPS &amp; INFRA</text>
+  ${renderLogoRow(STACK_LAYOUT.devops, 440, 253, 29, 36, iconsData, t, 0.5)}
 
-  <!-- Row 4: Skills -->
-  <rect x="28" y="334" width="824" height="54" rx="8" fill="none" stroke="${t.border}"/>
-  <text x="440" y="352" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.3" fill="${t.muted}">CORE SKILLS</text>
-  ${renderChipRow(STACK_GROUPS.skills.items, 440, 358, t, iconMap, 2.5, true)}
+  <!-- Row 4: Core Skills -->
+  ${renderSkillPills(STACK_LAYOUT.skills, 440, 304, t)}
 </svg>`;
 }
 
 // ------------------------------------------------------------
-// 7. ACTIVITY HEATMAP & STREAK CARD (generous right-col spacing!)
+// 8. ACTIVITY HEATMAP & STREAK CARD (public + private note!)
 // ------------------------------------------------------------
 function renderActivity(data, t) {
-  const { contribs, eventsCount, pushEventsCount, followers, totalStars } = data;
+  const { contribs, totalContribs, privateContribs, eventsCount, pushEventsCount, followers, totalStars } = data;
   const slice = contribs.days.slice(-182);
   const cols = Math.ceil(slice.length / 7);
   const cell = 11.5;
@@ -730,10 +806,14 @@ function renderActivity(data, t) {
     }
   }
 
+  const contribSub = privateContribs > 0
+    ? `${totalContribs} (${privateContribs} priv)`
+    : `${totalContribs} total`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="172" viewBox="0 0 880 172" role="img" aria-label="GitHub activity heatmap for ${USERNAME}">
   <rect x="0.5" y="0.5" width="879" height="171" rx="10" fill="none" stroke="${t.border}"/>
   <text x="28" y="30" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${t.green}">&gt; ACTIVITY</text>
-  <text x="415" y="30" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" fill="${t.muted}">LAST 26 WEEKS · LIVE</text>
+  <text x="415" y="30" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" fill="${t.muted}">26 WEEKS · ${esc(contribSub.toUpperCase())}</text>
   ${cells.join('')}
   <line x1="444" y1="24" x2="444" y2="148" stroke="${t.divider}"/>
 
@@ -752,7 +832,7 @@ function renderActivity(data, t) {
 }
 
 // ------------------------------------------------------------
-// 8. FOOTER (transparent + grey border, subtle wave)
+// 9. FOOTER
 // ------------------------------------------------------------
 function renderFooter(t) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="72" viewBox="0 0 880 72" role="img" aria-label="@N1N4U footer">
@@ -768,30 +848,8 @@ function renderFooter(t) {
 </svg>`;
 }
 
-async function gatherStackIcons() {
-  const keys = [];
-  for (const group of ['backend', 'database', 'frontend', 'devops']) {
-    for (const it of STACK_GROUPS[group].items) {
-      if (it.themeAware) {
-        keys.push({ slug: it.slug, color: THEMES.dark.invertColor });
-        keys.push({ slug: it.slug, color: THEMES.light.invertColor });
-      } else {
-        keys.push({ slug: it.slug, color: it.color });
-      }
-    }
-  }
-  const unique = [...new Map(keys.map((k) => [`${k.slug}:${k.color}`, k])).values()];
-  const iconMap = {};
-  await Promise.all(
-    unique.map(async ({ slug, color }) => {
-      const uri = await fetchSimpleIconDataUri(slug, color);
-      if (uri) iconMap[`${slug}:${color}`] = uri;
-    })
-  );
-  return iconMap;
-}
-
 async function gatherData() {
+  const iconsData = JSON.parse(await fs.readFile(ICONS_PATH, 'utf8'));
   const user = await fetchJson(`https://api.github.com/users/${USERNAME}`);
   const reposAll = await fetchJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`);
   const ownRepos = reposAll.filter((r) => !r.fork && r.name.toLowerCase() !== USERNAME.toLowerCase());
@@ -799,7 +857,10 @@ async function gatherData() {
   const totalStars = ownRepos.reduce((acc, r) => acc + r.stargazers_count, 0);
   const totalForks = ownRepos.reduce((acc, r) => acc + r.forks_count, 0);
 
-  const langBytes = {};
+  const privateStats = await loadPrivateStats();
+  const langBytes = { ...(privateStats.privateLangBytes || {}) };
+  const hasPrivateLangs = Object.keys(privateStats.privateLangBytes || {}).length > 0;
+
   for (const r of ownRepos) {
     try {
       const l = await fetchJson(r.languages_url);
@@ -809,6 +870,14 @@ async function gatherData() {
       }
     } catch {
       r._langs = r.language ? [r.language] : [];
+    }
+    // Apply privacy-safe language override (e.g., Hex -> hex-private langs)
+    const override = privateStats.showcaseLangOverrides?.[r.name];
+    if (override) {
+      r._displayLang = override.primary;
+      r._langs = override.langs;
+    } else {
+      r._displayLang = r.language;
     }
     r._logo = await resolveProjectLogo(r.name);
   }
@@ -853,13 +922,14 @@ async function gatherData() {
     avatarDataUri = null;
   }
 
-  const privateRepos = await fetchPrivateRepoCount();
   const contribs = await fetchContributions(USERNAME);
-  const iconMap = await gatherStackIcons();
+  const totalContribs = Math.max(contribs.totalYear, privateStats.totalContribsGraphql || 0);
 
   return {
     user,
-    privateRepos,
+    privateRepos: privateStats.privateRepoCount,
+    privateContribs: privateStats.privateContribs || 0,
+    hasPrivateLangs,
     ownRepos,
     featuredRepos,
     topRepo,
@@ -871,10 +941,11 @@ async function gatherData() {
     pushEventsCount,
     followers: user.followers,
     contribs,
+    totalContribs,
     githubUptime: calcUptime(user.created_at),
     aliveUptime: calcUptime(BIRTHDAY),
     avatarDataUri,
-    iconMap,
+    iconsData,
   };
 }
 
@@ -889,18 +960,26 @@ async function main() {
     await fs.writeFile(path.join(OUT_DIR, `kpi-${mode}.svg`), renderKpiBar(data, theme), 'utf8');
     await fs.writeFile(path.join(OUT_DIR, `languages-${mode}.svg`), renderLanguages(data, theme), 'utf8');
     await fs.writeFile(path.join(OUT_DIR, `metro-${mode}.svg`), renderMetroMap(data, theme), 'utf8');
-    await fs.writeFile(path.join(OUT_DIR, `stack-${mode}.svg`), renderTechStack(theme, data.iconMap), 'utf8');
+    await fs.writeFile(path.join(OUT_DIR, `stack-${mode}.svg`), renderTechStack(theme, data.iconsData), 'utf8');
     await fs.writeFile(path.join(OUT_DIR, `activity-${mode}.svg`), renderActivity(data, theme), 'utf8');
     await fs.writeFile(path.join(OUT_DIR, `footer-${mode}.svg`), renderFooter(theme), 'utf8');
 
     for (let i = 0; i < top4.length; i++) {
       await fs.writeFile(path.join(OUT_DIR, `project-${i + 1}-${mode}.svg`), renderProjectCard(top4[i], theme), 'utf8');
     }
+    for (let i = 0; i < SOCIALS.length; i++) {
+      const s = SOCIALS[i];
+      await fs.writeFile(
+        path.join(OUT_DIR, `social-${s.slug}-${mode}.svg`),
+        renderSocialIcon(s, i, data.iconsData, theme),
+        'utf8'
+      );
+    }
   }
 
-  console.log(`Generated ${Object.keys(THEMES).length * (7 + top4.length)} SVGs in ${OUT_DIR}`);
-  console.log(`Repos: ${data.user.public_repos} pub / ${data.privateRepos ?? 'N/A'} priv | Stars: ${data.totalStars} | Forks: ${data.totalForks} | Contribs (1Y): ${data.contribs.totalYear} | Streak: ${data.contribs.currentStreak}/${data.contribs.bestStreak}d`);
-  console.log(`Embedded icons: ${Object.keys(data.iconMap).length} | Avatar embedded: ${Boolean(data.avatarDataUri)}`);
+  console.log(`Generated ${Object.keys(THEMES).length * (7 + top4.length + SOCIALS.length)} SVGs in ${OUT_DIR}`);
+  console.log(`Repos: ${data.user.public_repos} public / ${data.privateRepos ?? 'N/A'} private | Stars: ${data.totalStars} | Forks: ${data.totalForks} | Contribs: ${data.totalContribs} | Streak: ${data.contribs.currentStreak}/${data.contribs.bestStreak}d`);
+  console.log(`Private langs included: ${data.hasPrivateLangs} | Total langs: ${data.allLangCount} | Top 3: ${data.topLangs.slice(0, 3).map((l) => `${l.name} ${l.pct}%`).join(', ')}`);
 }
 
 main().catch((err) => {
