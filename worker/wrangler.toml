@@ -1,0 +1,7 @@
+name = "n1n4u-portfolio"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+routes = [
+  { pattern = "n1n4u.in", custom_domain = true }
+]

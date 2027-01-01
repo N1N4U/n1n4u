@@ -63,11 +63,17 @@
 
 <br/><br/>
 
-<!-- Live Anonymous Profile Views Badge -->
+<!-- Live Anonymous Profile Views & CV -->
 <a href="https://github.com/N1N4U">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://komarev.com/ghpvc/?username=n1n4u&label=PROFILE%20VIEWS&style=for-the-badge&color=1a7f37&labelColor=f6f8fa" />
     <img src="https://komarev.com/ghpvc/?username=n1n4u&label=PROFILE%20VIEWS&style=for-the-badge&color=39d353&labelColor=161b22" alt="Profile views" />
+  </picture>
+</a>&nbsp;
+<a href="https://github.com/N1N4U/n1n4u/blob/main/cv/majesh_kumar_cv.pdf">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/CV%20%2F%20RESUME-f6f8fa?style=for-the-badge&logo=adobeacrobatreader&logoColor=1a7f37" />
+    <img src="https://img.shields.io/badge/CV%20%2F%20RESUME-161b22?style=for-the-badge&logo=adobeacrobatreader&logoColor=39d353" alt="CV / Resume" />
   </picture>
 </a>
 
