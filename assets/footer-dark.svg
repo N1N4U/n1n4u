@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="72" viewBox="0 0 880 72" role="img" aria-label="@N1N4U footer">
+  <rect x="0.5" y="0.5" width="879" height="71" rx="10" fill="none" stroke="#30363d"/>
+  <path fill="#39d353" opacity="0.10" d="M0 40 C180 20 320 58 500 36 C660 18 760 50 880 32 L880 72 L0 72 Z">
+    <animate attributeName="d" dur="9s" repeatCount="indefinite"
+      values="M0 40 C180 20 320 58 500 36 C660 18 760 50 880 32 L880 72 L0 72 Z;
+              M0 32 C180 54 320 22 500 42 C660 58 760 20 880 38 L880 72 L0 72 Z;
+              M0 40 C180 20 320 58 500 36 C660 18 760 50 880 32 L880 72 L0 72 Z"/>
+  </path>
+  <text x="440" y="34" text-anchor="middle" font-family="'Consolas', 'Menlo', ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="2" fill="#e6edf3">@N1N4U</text>
+  <text x="440" y="53" text-anchor="middle" font-family="'Consolas', 'Menlo', ui-monospace, monospace" font-size="10.5" fill="#6e7681">always learning · always building</text>
+</svg>

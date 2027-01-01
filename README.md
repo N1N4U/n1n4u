@@ -1,21 +1,124 @@
-# 💫 About Me:
-Passionate about coding, automation & backend systems<br>Builds web apps, APIs, mobile backends & Discord bots<br>Loves databases, servers & performance tuning<br>Learns by experimenting, breaking & debugging<br>Always learning, always building <br>Currently - VibeCoder
+<div align="center">
 
+<!-- Raw Terminal Neofetch Card (transparent + grey outline) -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+  <img src="assets/hero-dark.svg" width="100%" alt="N1N4U GitHub profile card" />
+</picture>
 
-## 🌐 Socials:
-[![Discord](https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white)](https://discord.gg/users/1093946948928680008) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/n1n4u) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/majesh-kumar) [![Reddit](https://img.shields.io/badge/Reddit-%23FF4500.svg?logo=Reddit&logoColor=white)](https://reddit.com/user/n1n4u) [![Twitch](https://img.shields.io/badge/Twitch-%239146FF.svg?logo=Twitch&logoColor=white)](https://twitch.tv/n1n4u) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/n1n4u) [![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?logo=YouTube&logoColor=white)](https://youtube.com/@Nandujith) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:nandujith4@gmail.com) 
+<br/><br/>
 
-# 💻 Tech Stack:
-![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=flat&logo=dart&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=flat&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat&logo=javascript&logoColor=%23F7DF1E) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat&logo=html5&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=flat&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=flat&logo=typescript&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat&logo=Cloudflare&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=flat&logo=firebase) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=flat&logo=django&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=flat&logo=express&logoColor=%2361DAFB) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=flat&logo=Flutter&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=flat&logo=next.js&logoColor=white) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=flat&logo=react&logoColor=%2361DAFB) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=flat&logo=react&logoColor=%2361DAFB) ![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=flat&logo=nginx&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=flat&logo=mongodb&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=flat&logo=figma&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=flat&logo=Canva&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=n1n4u&theme=transparent&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://streak-stats.demolab.com/?user=n1n4u&theme=transparent&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=n1n4u&theme=transparent&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+<!-- Clean Transparent Typing Greeting -->
+<a href="https://github.com/N1N4U"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=39D353&center=true&vCenter=true&width=440&lines=Hi%2C+I'm+Nandu" alt="Hi, I'm Nandu" /></a>
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark)
+<br/>
 
----
-[![](https://komarev.com/ghpvc/?username=n1n4u&icon=0&color=4)](https://visitcount.itsvg.in)
+<!-- Socials -->
+<a href="https://discord.gg/users/1093946948928680008"><img src="https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+<a href="https://instagram.com/n1n4u"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+<a href="https://linkedin.com/in/majesh-kumar"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://reddit.com/user/n1n4u"><img src="https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white" alt="Reddit" /></a>
+<a href="https://twitch.tv/n1n4u"><img src="https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white" alt="Twitch" /></a>
+<a href="https://x.com/n1n4u"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
+<a href="https://youtube.com/@Nandujith"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
+<a href="mailto:nandujith4@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<br/><br/>
+
+<!-- 4-Column Live KPI Summary -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/kpi-light.svg" />
+  <img src="assets/kpi-dark.svg" width="100%" alt="GitHub KPI summary" />
+</picture>
+
+<br/>
+
+<!-- Hybrid Project Metro & Constellation Map -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/metro-light.svg" />
+  <img src="assets/metro-dark.svg" width="100%" alt="Project metro and constellation map" />
+</picture>
+
+<br/>
+
+<!-- Featured Projects (2x2 Identicon Cards) -->
+<a href="https://github.com/N1N4U/dcp"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-1-light.svg" /><img src="assets/project-1-dark.svg" width="49%" alt="dcp" /></picture></a>
+<a href="https://github.com/N1N4U/AIDE"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-2-light.svg" /><img src="assets/project-2-dark.svg" width="49%" alt="AIDE" /></picture></a>
+<a href="https://github.com/N1N4U/t3pro"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-3-light.svg" /><img src="assets/project-3-dark.svg" width="49%" alt="t3pro" /></picture></a>
+<a href="https://github.com/N1N4U/Hex"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-4-light.svg" /><img src="assets/project-4-dark.svg" width="49%" alt="Hex" /></picture></a>
+
+<br/><br/>
+
+<!-- Standalone Verified Languages SVG -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg" />
+  <img src="assets/languages-dark.svg" width="100%" alt="Verified languages from repositories" />
+</picture>
+
+<br/><br/>
+
+<!-- Grouped Tech Stack (GitHub native <kbd> boxes with official Devicons) -->
+<p align="center">
+  <kbd>
+    <kbd>Back-end</kbd>
+    <br/><br/>
+    <picture><source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/rust/000000" /><img width="30px" src="https://cdn.simpleicons.org/rust/e6edf3" alt="Rust" /></picture>
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" alt="Go" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="Dart" />
+  </kbd>
+  <kbd>
+    <kbd>Front-end</kbd>
+    <br/><br/>
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" />
+  </kbd>
+  <kbd>
+    <kbd>Frameworks</kbd>
+    <br/><br/>
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg" alt="Svelte" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="Django" />
+    <picture><source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/express/000000" /><img width="30px" src="https://cdn.simpleicons.org/express/e6edf3" alt="Express" /></picture>
+  </kbd>
+  <kbd>
+    <kbd>Tools &amp; DB</kbd>
+    <br/><br/>
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg" alt="Nginx" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="MongoDB" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="Firebase" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" />
+    <img width="30px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg" alt="Canva" />
+  </kbd>
+</p>
+
+<br/>
+
+<!-- Standalone Activity Heatmap & Streaks SVG -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg" />
+  <img src="assets/activity-dark.svg" width="100%" alt="GitHub activity heatmap and streaks" />
+</picture>
+
+<br/>
+
+<!-- Real Anonymous Profile View Counter (live from komarev.com) -->
+<a href="https://github.com/N1N4U"><img src="https://komarev.com/ghpvc/?username=n1n4u&label=PROFILE%20VIEWS&style=flat-square&color=39d353&labelColor=0d1117" alt="Profile views" /></a>
+
+<br/><br/>
+
+<!-- Minimal Footer -->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" />
+  <img src="assets/footer-dark.svg" width="100%" alt="@N1N4U" />
+</picture>
+
+</div>
