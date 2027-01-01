@@ -2,7 +2,7 @@
   <rect x="0.5" y="0.5" width="429" height="123" rx="10" fill="none" stroke="#d0d7de"/>
   <g transform="translate(20 34)">
     <rect width="55" height="55" rx="10" fill="#18181b" stroke="#d0d7de" stroke-width="1"/>
-      <image href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cG9seWdvbiBwb2ludHM9IjUwLDUgOTAsMjUgOTAsNzUgNTAsOTUgMTAsNzUgMTAsMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" x="8" y="8" width="39" height="39" preserveAspectRatio="xMidYMid meet"/>
+      <image href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCiAgPHBvbHlnb24gcG9pbnRzPSI1MCw1IDkwLDI1IDkwLDc1IDUwLDk1IDEwLDc1IDEwLDI1IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCjwvc3ZnPg0K" x="8" y="8" width="39" height="39" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <text x="92" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2328">Hex</text>
   <text x="92" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">All in one Vps Manager in Go</text>

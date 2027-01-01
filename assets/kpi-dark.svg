@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="88" viewBox="0 0 880 88" role="img" aria-label="GitHub profile KPI summary">
   <rect x="0.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#30363d"/>
-    <text x="84.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">393</text>
-    <text x="84.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7681">CONTRIBUTIONS (1Y)</text><rect x="178.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#30363d"/>
+    <text x="84.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">410</text>
+    <text x="84.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7681">CONTRIBUTIONS (ALL)</text><rect x="178.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#30363d"/>
     <text x="262.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">6</text>
     <text x="262.0" y="62" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.6" letter-spacing="0.9" fill="#6e7681">PUBLIC REPOS</text><rect x="356.5" y="0.5" width="167.0" height="87" rx="10" fill="none" stroke="#30363d"/>
     <text x="440.0" y="40" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="25" font-weight="700" fill="#e6edf3">16</text>

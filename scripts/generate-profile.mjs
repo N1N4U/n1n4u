@@ -281,9 +281,10 @@ async function loadPrivateStats() {
           }
         }
 
-        // Also check GraphQL private contribution counts
+        // Also check GraphQL private + all-time contribution counts
         let privateContribs = 0;
         let totalContribsGraphql = 0;
+        let allTimeContribs = 0;
         try {
           const gql = await fetchGraphql(
             `query { viewer { contributionsCollection { restrictedContributionsCount totalCommitContributions contributionCalendar { totalContributions } } } }`
@@ -291,6 +292,19 @@ async function loadPrivateStats() {
           if (gql?.viewer?.contributionsCollection) {
             privateContribs = gql.viewer.contributionsCollection.restrictedContributionsCount || 0;
             totalContribsGraphql = gql.viewer.contributionsCollection.contributionCalendar?.totalContributions || 0;
+          }
+          const currentYear = new Date().getUTCFullYear();
+          const yearQueries = [];
+          for (let yr = 2023; yr <= currentYear; yr++) {
+            yearQueries.push(
+              `y${yr}: contributionsCollection(from: "${yr}-01-01T00:00:00Z", to: "${yr}-12-31T23:59:59Z") { contributionCalendar { totalContributions } }`
+            );
+          }
+          const allGql = await fetchGraphql(`query { viewer { ${yearQueries.join(' ')} } }`);
+          if (allGql?.viewer) {
+            for (let yr = 2023; yr <= currentYear; yr++) {
+              allTimeContribs += allGql.viewer[`y${yr}`]?.contributionCalendar?.totalContributions || 0;
+            }
           }
         } catch {
           // non-fatal
@@ -302,6 +316,7 @@ async function loadPrivateStats() {
           showcaseLangOverrides,
           privateContribs,
           totalContribsGraphql,
+          allTimeContribs,
         };
         await fs.writeFile(PRIVATE_CACHE_PATH, JSON.stringify(cached, null, 2), 'utf8');
         return cached;
@@ -528,8 +543,10 @@ function renderSocialIcon(social, index, iconsData, t) {
 // 3. KPI BAR — 5 SEPARATE BOXES (Public & Private separated!)
 // ------------------------------------------------------------
 function renderKpiBar(data, t) {
+  const contribVal = data.allTimeContribs > 0 ? data.allTimeContribs : data.totalContribs;
+  const contribLbl = data.allTimeContribs > 0 ? 'CONTRIBUTIONS (ALL)' : 'CONTRIBUTIONS (1Y)';
   const items = [
-    { value: data.totalContribs.toLocaleString('en-US'), label: 'CONTRIBUTIONS (1Y)' },
+    { value: contribVal.toLocaleString('en-US'), label: contribLbl },
     { value: String(data.user.public_repos), label: 'PUBLIC REPOS' },
     { value: data.privateRepos !== null ? String(data.privateRepos) : '—', label: 'PRIVATE REPOS' },
     { value: String(data.totalStars), label: 'TOTAL STARS' },
@@ -921,6 +938,7 @@ async function gatherData() {
 
   const contribs = await fetchContributions(USERNAME);
   const totalContribs = Math.max(contribs.totalYear, privateStats.totalContribsGraphql || 0);
+  const allTimeContribs = Math.max(totalContribs, privateStats.allTimeContribs || 0);
 
   return {
     user,
@@ -939,6 +957,7 @@ async function gatherData() {
     followers: user.followers,
     contribs,
     totalContribs,
+    allTimeContribs,
     githubUptime: calcUptime(user.created_at),
     aliveUptime: calcUptime(BIRTHDAY),
     avatarDataUri,
