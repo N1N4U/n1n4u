@@ -33,7 +33,7 @@
       <text x="67" y="78" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="800" fill="#0d1117">RUST</text>
       <circle cx="700" cy="74" r="7" fill="#0d1117" stroke="#dea584" stroke-width="3"/>
       <text x="716" y="72" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="700" fill="#e6edf3">dcp</text>
-      <text x="716" y="87" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="600" fill="#dea584">★ 5</text>
+      <text x="716" y="87" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="600" fill="#dea584">★ 5 · ⑂ 1</text>
       
         <path d="M 118 168 L 206 168 L 216 146" fill="none" stroke="#3178c6" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
         <circle cx="118" cy="168" r="3" fill="#3178c6"/>
